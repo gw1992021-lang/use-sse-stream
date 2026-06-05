@@ -1,0 +1,66 @@
+{
+  "name": "use-sse-stream",
+  "version": "0.1.0",
+  "description": "React hook for consuming Server-Sent Events with POST + custom headers (LLM/AI streaming friendly). Wraps @microsoft/fetch-event-source with state management, message buffering, and automatic cleanup.",
+  "keywords": [
+    "react",
+    "react-hook",
+    "sse",
+    "server-sent-events",
+    "eventsource",
+    "streaming",
+    "fetch-event-source",
+    "llm",
+    "ai-streaming",
+    "openai",
+    "anthropic"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@microsoft/fetch-event-source": "^2.0.1"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "author": "Guo Chaojie <gw1992021@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gw1992021-lang/use-sse-stream.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gw1992021-lang/use-sse-stream/issues"
+  },
+  "homepage": "https://github.com/gw1992021-lang/use-sse-stream#readme"
+}
